@@ -65,11 +65,12 @@ Everything is adjustable in-game, no restart needed.
 - [Mod Menu](https://modrinth.com/mod/modmenu) — optional, but it's how you open the config screen
 
 **NeoForge**
-- NeoForge 26.3.0.37 or newer
+- NeoForge 26.4.0.9 or newer
 - No other dependencies
 
 **Quilt**
 - Use the Fabric jar. Quilt Loader runs it through its Fabric compatibility layer.
+- **Not on 26.4 yet.** Fabric API for 26.4 needs Fabric Loader 0.20.0, and Quilt Loader hasn't caught up to that, so nothing built on Fabric API runs on Quilt for 26.4 yet. It should work as-is once Quilt updates.
 
 ## Multiplayer
 
@@ -85,8 +86,8 @@ Two differences worth knowing: it speeds up wild ghasts too (the attribute belon
 
 ## Compatibility
 
-- Minecraft **26.3**
-- Fabric, NeoForge, Quilt (via the Fabric jar)
+- Minecraft **26.4**
+- Fabric, NeoForge, Quilt (via the Fabric jar, once Quilt Loader supports 26.4)
 - Touches only the ridden Happy Ghast's movement — no world generation, no new items, no registry changes
 
 What changed between releases: [CHANGELOG.md](CHANGELOG.md).

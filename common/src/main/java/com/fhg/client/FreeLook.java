@@ -73,7 +73,7 @@ public final class FreeLook {
 	/** Mirrors {@code Entity#turn}, but moves the free look camera instead of the rider. */
 	public static void turn(double xo, double yo) {
 		yRot += (float) xo * MOUSE_SCALE;
-		xRot = Mth.clamp(xRot + (float) yo * MOUSE_SCALE, -90.0F, 90.0F);
+		xRot = Math.clamp(xRot + (float) yo * MOUSE_SCALE, -90.0F, 90.0F);
 	}
 
 	/** The yaw the camera should show, given the rider's own. */

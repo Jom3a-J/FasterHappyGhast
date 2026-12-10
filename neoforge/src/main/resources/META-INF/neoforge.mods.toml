@@ -20,13 +20,13 @@ config = "faster-happy-ghast.mixins.json"
 [[dependencies.faster_happy_ghast]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3.0.37-beta,)"
+versionRange = "[26.4.0.9-beta,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.faster_happy_ghast]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.3,26.4)"
+versionRange = "[26.4,26.5)"
 ordering = "NONE"
 side = "BOTH"

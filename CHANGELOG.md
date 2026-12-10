@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.2.0 — 2026-12-10
+
+Minecraft **26.4** support. This is a port, not a feature release — **nothing about how the ghast flies has changed.** Your config carries over and the defaults are identical.
+
+If you're on 26.3, stay on 1.1.2. This build won't load there.
+
+### Updated
+
+- Minecraft 26.3 → **26.4**, on both Fabric and NeoForge
+- Fabric API 0.160.6 → 0.169.3, Fabric Loader 0.19.5 → 0.20.1
+- NeoForge 26.3.0.99 → 26.4.0.9-beta
+- Cloth Config 26.3.158 → 26.4.162, Mod Menu 21.0.0-beta.1 → 22.0.0-rc.1
+- The datapack now declares 26.4's pack format
+
+Grab the 26.4 builds of Fabric API, Cloth Config and Mod Menu — the 26.3 ones won't work alongside this.
+
+**Quilt:** not supported on 26.4 for now. Fabric API for 26.4 needs a newer Fabric Loader than Quilt Loader currently provides, so stay on 26.3 with 1.1.2 if you play on Quilt.
+
 ## 1.1.2 — 2026-10-26
 
 Still Minecraft **26.3**. Fabric is unchanged; this release is for NeoForge.
