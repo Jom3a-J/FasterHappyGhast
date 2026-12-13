@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.0 — 2026-12-13
 
 Still Minecraft **26.4**. Flight physics and every existing default are unchanged, and your config carries over.
 
