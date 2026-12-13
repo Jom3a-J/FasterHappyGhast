@@ -45,9 +45,14 @@ public class FasterHappyGhastFabric implements ModInitializer {
 			FhgConfig loaded = GSON.fromJson(reader, FhgConfig.class);
 			FhgConfig.set(loaded == null ? new FhgConfig() : loaded);
 		} catch (IOException | RuntimeException e) {
+			// Leave an unreadable file alone so a typo in a hand edit is not wiped out.
 			LOGGER.error("Could not read {}, falling back to defaults", path, e);
 			FhgConfig.set(new FhgConfig());
+			return;
 		}
+
+		// Write it back so options added in an update show up in the file with their defaults.
+		save();
 	}
 
 	public static void save() {

@@ -32,6 +32,7 @@ public class FhgConfig {
 	public static final double DEFAULT_SPRINT_BOOST = 1.3;
 	public static final double DEFAULT_RESPONSIVENESS = 0.5;
 	public static final double DEFAULT_TURN_SPEED = 0.15;
+	public static final boolean DEFAULT_THIRD_PERSON_ON_RIDE = true;
 
 	public static final double MIN_SPEED_MULTIPLIER = 1.0;
 	public static final double MAX_SPEED_MULTIPLIER = 10.0;
@@ -64,6 +65,9 @@ public class FhgConfig {
 
 	/** Fraction of the remaining turn applied each tick. Vanilla is {@value #VANILLA_TURN_SPEED}. */
 	public double turnSpeed = DEFAULT_TURN_SPEED;
+
+	/** Switch to third person on mounting a Happy Ghast, and back on dismounting. Client-side only. */
+	public boolean thirdPersonOnRide = DEFAULT_THIRD_PERSON_ON_RIDE;
 
 	public static FhgConfig get() {
 		return instance;

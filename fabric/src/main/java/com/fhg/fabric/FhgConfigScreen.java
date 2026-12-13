@@ -77,6 +77,14 @@ public final class FhgConfigScreen {
 			.setSaveConsumer(value -> config.turnSpeed = fraction(value))
 			.build());
 
+		ConfigCategory camera = builder.getOrCreateCategory(Component.translatable("fhg.config.category.camera"));
+
+		camera.addEntry(entries.startBooleanToggle(Component.translatable("fhg.config.third_person_on_ride"), config.thirdPersonOnRide)
+			.setDefaultValue(FhgConfig.DEFAULT_THIRD_PERSON_ON_RIDE)
+			.setTooltip(Component.translatable("fhg.config.third_person_on_ride.tooltip"))
+			.setSaveConsumer(value -> config.thirdPersonOnRide = value)
+			.build());
+
 		return builder.build();
 	}
 

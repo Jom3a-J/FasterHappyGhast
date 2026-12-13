@@ -27,6 +27,7 @@ public final class FhgNeoConfig {
 	private static final ModConfigSpec.IntValue SPRINT_BOOST_PERCENT;
 	private static final ModConfigSpec.IntValue RESPONSIVENESS_PERCENT;
 	private static final ModConfigSpec.IntValue TURN_SPEED_PERCENT;
+	private static final ModConfigSpec.BooleanValue THIRD_PERSON_ON_RIDE;
 
 	static {
 		ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -67,6 +68,15 @@ public final class FhgNeoConfig {
 
 		builder.pop();
 
+		builder.comment("Camera behaviour while riding a Happy Ghast.").push("camera");
+
+		THIRD_PERSON_ON_RIDE = builder
+			.comment("Switch to third person when you mount a Happy Ghast, and back to your previous view when you get off.",
+				"Only switches from first person. Pressing F5 while riding still works as usual.")
+			.define("thirdPersonOnRide", FhgConfig.DEFAULT_THIRD_PERSON_ON_RIDE);
+
+		builder.pop();
+
 		SPEC = builder.build();
 	}
 
@@ -83,6 +93,7 @@ public final class FhgNeoConfig {
 		config.sprintBoost = fraction(SPRINT_BOOST_PERCENT.get());
 		config.responsiveness = fraction(RESPONSIVENESS_PERCENT.get());
 		config.turnSpeed = fraction(TURN_SPEED_PERCENT.get());
+		config.thirdPersonOnRide = THIRD_PERSON_ON_RIDE.get();
 		FhgConfig.set(config);
 	}
 

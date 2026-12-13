@@ -25,6 +25,11 @@
 	"fhg.config.turn_speed": "Turn rate",
 	"fhg.config.turn_speed.tooltip": "How fast the ghast swings towards where you are looking.\nVanilla is 8%. Higher turns tighter.",
 
+	"fhg.config.category.camera": "Camera",
+
+	"fhg.config.third_person_on_ride": "Third person while riding",
+	"fhg.config.third_person_on_ride.tooltip": "Switch to third person when you mount a Happy Ghast,\nand back to your previous view when you get off.\nOnly switches from first person. F5 still works while riding.",
+
 	"faster_happy_ghast.configuration.title": "Faster Happy Ghast",
 	"faster_happy_ghast.configuration.section.faster.happy.ghast.local.toml": "Faster Happy Ghast",
 	"faster_happy_ghast.configuration.section.faster.happy.ghast.local.toml.title": "Faster Happy Ghast Settings",
@@ -52,5 +57,12 @@
 	"faster_happy_ghast.configuration.responsivenessPercent.tooltip": "How quickly the ghast reaches and sheds its top speed.\n0 is vanilla's floaty drift, 100 stops on a dime.\nDoes not change top speed.",
 
 	"faster_happy_ghast.configuration.turnSpeedPercent": "Turn rate",
-	"faster_happy_ghast.configuration.turnSpeedPercent.tooltip": "How fast the ghast swings towards where you are looking.\nVanilla is 8. Higher turns tighter."
+	"faster_happy_ghast.configuration.turnSpeedPercent.tooltip": "How fast the ghast swings towards where you are looking.\nVanilla is 8. Higher turns tighter.",
+
+	"faster_happy_ghast.configuration.camera": "Camera",
+	"faster_happy_ghast.configuration.camera.button": "Camera",
+	"faster_happy_ghast.configuration.camera.tooltip": "Camera behaviour while riding a Happy Ghast.",
+
+	"faster_happy_ghast.configuration.thirdPersonOnRide": "Third person while riding",
+	"faster_happy_ghast.configuration.thirdPersonOnRide.tooltip": "Switch to third person when you mount a Happy Ghast,\nand back to your previous view when you get off.\nOnly switches from first person. F5 still works while riding."
 }

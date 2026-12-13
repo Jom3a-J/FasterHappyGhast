@@ -1,13 +1,17 @@
 package com.fhg.neoforge.client;
 
 import com.fhg.client.FreeLook;
+import com.fhg.client.RideCamera;
 import com.fhg.neoforge.FasterHappyGhastNeoForge;
 
+import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
@@ -25,5 +29,8 @@ public class FhgNeoForgeClient {
 		container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
 
 		modBus.addListener(RegisterKeyMappingsEvent.class, event -> event.register(FreeLook.KEY));
+
+		// Game events such as ticks go on NeoForge's own bus, not the mod bus.
+		NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> RideCamera.tick(Minecraft.getInstance()));
 	}
 }

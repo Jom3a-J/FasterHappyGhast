@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+Still Minecraft **26.4**. Flight physics and every existing default are unchanged, and your config carries over.
+
+### Added
+
+- **Third person while riding.** Climbing onto a Happy Ghast smoothly zooms the camera out to third person, and getting off glides it back into first person, with no sudden cut either way. It only switches if you were in first person, F5 still works while riding, and if you pick a different view mid-flight the mod leaves it alone when you dismount. On by default; turn it off under Camera in the config.
+
+### Changed
+
+- On Fabric, the config file now gets new options written into it on startup, so you can see and edit them without opening the config screen first.
+
+### Updated
+
+- Fabric API 0.169.3 → 0.169.4, Cloth Config 26.4.162 → 26.4.173
+- NeoForge 26.4.0.9-beta → 26.4.0.31-beta (26.4.0.9 or newer still works)
+
 ## 1.2.0 — 2026-12-10
 
 Minecraft **26.4** support. This is a port, not a feature release — **nothing about how the ghast flies has changed.** Your config carries over and the defaults are identical.
