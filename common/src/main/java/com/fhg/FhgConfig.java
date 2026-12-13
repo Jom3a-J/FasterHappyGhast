@@ -1,11 +1,11 @@
 package com.fhg;
 
 /**
- * Platform-agnostic holder for the movement tunables.
+ * Platform-agnostic holder for the movement tunables and the riding camera options.
  *
  * <p>This class deliberately does no file I/O. Fabric backs it with a JSON file read through Cloth
  * Config, NeoForge backs it with a {@code ModConfigSpec}; both push their values into the single
- * instance here, which is what the mixin reads.
+ * instance here, which is what the mixins and the client camera code read.
  *
  * <p>Multipliers are relative to vanilla, and are linear: a {@link #speedMultiplier} of 3 means
  * three times vanilla's top speed. Vanilla's ridden Happy Ghast tops out at roughly 3.3 blocks per
@@ -33,6 +33,8 @@ public class FhgConfig {
 	public static final double DEFAULT_RESPONSIVENESS = 0.5;
 	public static final double DEFAULT_TURN_SPEED = 0.15;
 	public static final boolean DEFAULT_THIRD_PERSON_ON_RIDE = true;
+	public static final boolean DEFAULT_SMOOTH_ZOOM = true;
+	public static final double DEFAULT_ZOOM_SPEED = 1.0;
 
 	public static final double MIN_SPEED_MULTIPLIER = 1.0;
 	public static final double MAX_SPEED_MULTIPLIER = 10.0;
@@ -42,6 +44,8 @@ public class FhgConfig {
 	public static final double MAX_SPRINT_BOOST = 4.0;
 	public static final double MIN_TURN_SPEED = 0.02;
 	public static final double MAX_TURN_SPEED = 0.5;
+	public static final double MIN_ZOOM_SPEED = 0.25;
+	public static final double MAX_ZOOM_SPEED = 2.5;
 
 	private static FhgConfig instance = new FhgConfig();
 
@@ -69,6 +73,12 @@ public class FhgConfig {
 	/** Switch to third person on mounting a Happy Ghast, and back on dismounting. Client-side only. */
 	public boolean thirdPersonOnRide = DEFAULT_THIRD_PERSON_ON_RIDE;
 
+	/** Zoom the camera in and out when that view switch happens, instead of cutting. Client-side only. */
+	public boolean smoothZoom = DEFAULT_SMOOTH_ZOOM;
+
+	/** How fast that zoom runs, as a multiple of the default. 2 takes half as long. Client-side only. */
+	public double zoomSpeed = DEFAULT_ZOOM_SPEED;
+
 	public static FhgConfig get() {
 		return instance;
 	}
@@ -88,6 +98,7 @@ public class FhgConfig {
 		this.sprintBoost = clamp(this.sprintBoost, MIN_SPRINT_BOOST, MAX_SPRINT_BOOST);
 		this.responsiveness = clamp(this.responsiveness, 0.0, 1.0);
 		this.turnSpeed = clamp(this.turnSpeed, MIN_TURN_SPEED, MAX_TURN_SPEED);
+		this.zoomSpeed = clamp(this.zoomSpeed, MIN_ZOOM_SPEED, MAX_ZOOM_SPEED);
 	}
 
 	private static double clamp(double value, double min, double max) {

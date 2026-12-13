@@ -7,6 +7,7 @@
 	],
 	"client": [
 		"client.CameraMixin",
+		"client.LevelExtractorMixin",
 		"client.MouseHandlerMixin"
 	],
 	"injectors": {

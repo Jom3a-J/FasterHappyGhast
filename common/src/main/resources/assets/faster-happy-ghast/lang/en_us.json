@@ -30,6 +30,12 @@
 	"fhg.config.third_person_on_ride": "Third person while riding",
 	"fhg.config.third_person_on_ride.tooltip": "Switch to third person when you mount a Happy Ghast,\nand back to your previous view when you get off.\nOnly switches from first person. F5 still works while riding.",
 
+	"fhg.config.smooth_zoom": "Smooth zoom",
+	"fhg.config.smooth_zoom.tooltip": "Zoom the camera out when switching to third person,\nand back in when you get off, instead of cutting.",
+
+	"fhg.config.zoom_speed": "Zoom speed",
+	"fhg.config.zoom_speed.tooltip": "How fast the zoom runs. 100% takes 0.6 seconds out\nand 0.4 back in. 200% is twice as fast.",
+
 	"faster_happy_ghast.configuration.title": "Faster Happy Ghast",
 	"faster_happy_ghast.configuration.section.faster.happy.ghast.local.toml": "Faster Happy Ghast",
 	"faster_happy_ghast.configuration.section.faster.happy.ghast.local.toml.title": "Faster Happy Ghast Settings",
@@ -64,5 +70,11 @@
 	"faster_happy_ghast.configuration.camera.tooltip": "Camera behaviour while riding a Happy Ghast.",
 
 	"faster_happy_ghast.configuration.thirdPersonOnRide": "Third person while riding",
-	"faster_happy_ghast.configuration.thirdPersonOnRide.tooltip": "Switch to third person when you mount a Happy Ghast,\nand back to your previous view when you get off.\nOnly switches from first person. F5 still works while riding."
+	"faster_happy_ghast.configuration.thirdPersonOnRide.tooltip": "Switch to third person when you mount a Happy Ghast,\nand back to your previous view when you get off.\nOnly switches from first person. F5 still works while riding.",
+
+	"faster_happy_ghast.configuration.smoothZoom": "Smooth zoom",
+	"faster_happy_ghast.configuration.smoothZoom.tooltip": "Zoom the camera out when switching to third person,\nand back in when you get off, instead of cutting.",
+
+	"faster_happy_ghast.configuration.zoomSpeedPercent": "Zoom speed",
+	"faster_happy_ghast.configuration.zoomSpeedPercent.tooltip": "How fast the zoom runs. 100 takes 0.6 seconds out\nand 0.4 back in. 200 is twice as fast."
 }

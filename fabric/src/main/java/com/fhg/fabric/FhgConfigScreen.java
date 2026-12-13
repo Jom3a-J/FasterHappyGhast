@@ -85,6 +85,20 @@ public final class FhgConfigScreen {
 			.setSaveConsumer(value -> config.thirdPersonOnRide = value)
 			.build());
 
+		camera.addEntry(entries.startBooleanToggle(Component.translatable("fhg.config.smooth_zoom"), config.smoothZoom)
+			.setDefaultValue(FhgConfig.DEFAULT_SMOOTH_ZOOM)
+			.setTooltip(Component.translatable("fhg.config.smooth_zoom.tooltip"))
+			.setSaveConsumer(value -> config.smoothZoom = value)
+			.build());
+
+		camera.addEntry(entries.startIntSlider(Component.translatable("fhg.config.zoom_speed"), percent(config.zoomSpeed),
+				percent(FhgConfig.MIN_ZOOM_SPEED), percent(FhgConfig.MAX_ZOOM_SPEED))
+			.setDefaultValue(percent(FhgConfig.DEFAULT_ZOOM_SPEED))
+			.setTextGetter(FhgConfigScreen::percentLabel)
+			.setTooltip(Component.translatable("fhg.config.zoom_speed.tooltip"))
+			.setSaveConsumer(value -> config.zoomSpeed = fraction(value))
+			.build());
+
 		return builder.build();
 	}
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **Smooth zoom** option, to turn the mount and dismount zoom off and switch views instantly instead. On by default.
+- **Zoom speed** option, from 25% to 250%. 100% is the 1.3.0 speed (0.6 seconds out, 0.4 back in); 200% takes half as long.
+
+### Fixed
+
+- The camera no longer passes through your own head at the start and end of the mount and dismount zoom, which briefly filled the screen with the inside of your skin. Your character is now hidden until the camera has pulled about a block clear.
+
 ## 1.3.0 — 2026-12-13
 
 Still Minecraft **26.4**. Flight physics and every existing default are unchanged, and your config carries over.

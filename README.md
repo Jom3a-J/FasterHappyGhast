@@ -36,7 +36,9 @@ Hold **Left Alt** while riding to look around without steering — the ghast kee
 
 ### Third person while riding
 
-Climb onto a Happy Ghast and the camera smoothly zooms out to third person, so you can see the ghast and what's around it. Get off and it glides back into first person. It only kicks in if you were in first person, F5 still works while riding, and if you pick a different view mid-flight the mod leaves it alone when you dismount. Turn it off under Camera in the config.
+Climb onto a Happy Ghast and the camera smoothly zooms out to third person, so you can see the ghast and what's around it. Get off and it glides back into first person. It only kicks in if you were in first person, F5 still works while riding, and if you pick a different view mid-flight the mod leaves it alone when you dismount.
+
+Under Camera in the config you can turn the whole thing off, turn off just the zoom for an instant switch, or change the zoom speed.
 
 ## Defaults
 
@@ -48,6 +50,7 @@ Climb onto a Happy Ghast and the camera smoothly zooms out to third person, so y
 | Responsiveness | 50% | Noticeably tighter than vanilla drift |
 | Turn rate | 15% | Vanilla is 8% |
 | Third person while riding | On | Switches back when you get off |
+| Smooth zoom | On, 100% speed | 0.6 s out, 0.4 s back in |
 
 The defaults aim for **usable, not overpowered** — a ghast that's worth riding, not one that trivialises travel.
 

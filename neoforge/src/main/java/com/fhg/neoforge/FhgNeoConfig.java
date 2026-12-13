@@ -28,6 +28,8 @@ public final class FhgNeoConfig {
 	private static final ModConfigSpec.IntValue RESPONSIVENESS_PERCENT;
 	private static final ModConfigSpec.IntValue TURN_SPEED_PERCENT;
 	private static final ModConfigSpec.BooleanValue THIRD_PERSON_ON_RIDE;
+	private static final ModConfigSpec.BooleanValue SMOOTH_ZOOM;
+	private static final ModConfigSpec.IntValue ZOOM_SPEED_PERCENT;
 
 	static {
 		ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -75,6 +77,15 @@ public final class FhgNeoConfig {
 				"Only switches from first person. Pressing F5 while riding still works as usual.")
 			.define("thirdPersonOnRide", FhgConfig.DEFAULT_THIRD_PERSON_ON_RIDE);
 
+		SMOOTH_ZOOM = builder
+			.comment("Zoom the camera out when switching to third person and back in afterwards, instead of cutting.")
+			.define("smoothZoom", FhgConfig.DEFAULT_SMOOTH_ZOOM);
+
+		ZOOM_SPEED_PERCENT = builder
+			.comment("How fast the mount and dismount zoom runs. 100 takes 0.6 seconds out and 0.4 back in, 200 is twice as fast.")
+			.defineInRange("zoomSpeedPercent", percent(FhgConfig.DEFAULT_ZOOM_SPEED),
+				percent(FhgConfig.MIN_ZOOM_SPEED), percent(FhgConfig.MAX_ZOOM_SPEED));
+
 		builder.pop();
 
 		SPEC = builder.build();
@@ -94,6 +105,8 @@ public final class FhgNeoConfig {
 		config.responsiveness = fraction(RESPONSIVENESS_PERCENT.get());
 		config.turnSpeed = fraction(TURN_SPEED_PERCENT.get());
 		config.thirdPersonOnRide = THIRD_PERSON_ON_RIDE.get();
+		config.smoothZoom = SMOOTH_ZOOM.get();
+		config.zoomSpeed = fraction(ZOOM_SPEED_PERCENT.get());
 		FhgConfig.set(config);
 	}
 

@@ -20,13 +20,25 @@ import net.minecraft.world.entity.animal.happyghast.HappyGhast;
  * ride can end is covered: dismounting, the ghast dying, a teleport, or leaving the world. The zoom
  * itself is per frame: {@code CameraMixin} passes vanilla's third person distance through
  * {@link #zoomDistance(float)}, which eases it in or out. The view only switches back to first
- * person once the zoom-in has reached the player's head, so neither direction ever cuts.
+ * person once the zoom-in has reached the player's head, so neither direction ever cuts. While
+ * the camera is close to the head, {@code LevelExtractorMixin} leaves the rider undrawn.
+ *
+ * <p>The zoom can be turned off ({@link FhgConfig#smoothZoom}), which switches the view instantly,
+ * and sped up or slowed down ({@link FhgConfig#zoomSpeed}).
  *
  * <p>Client-only. Each platform calls {@link #tick(Minecraft)} from its own client tick event.
  */
 public final class RideCamera {
+	/** How long each zoom takes at the default speed. The zoom speed option divides these. */
 	private static final long ZOOM_OUT_NANOS = 600_000_000L;
 	private static final long ZOOM_IN_NANOS = 400_000_000L;
+
+	/**
+	 * Below this distance the camera sits inside or right up against the rider's own head. The
+	 * player model is drawn without back-face culling, so from in there the screen fills with the
+	 * inside of the skin. The rider is hidden instead until the camera has pulled clear.
+	 */
+	private static final float HIDE_RIDER_BELOW = 1.0F;
 
 	private enum Zoom { NONE, OUT, IN }
 
@@ -40,6 +52,9 @@ public final class RideCamera {
 
 	private static Zoom zoom = Zoom.NONE;
 	private static long zoomStart;
+
+	/** How long the current zoom takes, fixed when it starts so changing the option mid-zoom cannot jump. */
+	private static long zoomNanos;
 
 	/** The distance the current zoom started from. */
 	private static float zoomFrom;
@@ -68,7 +83,7 @@ public final class RideCamera {
 			zoom = Zoom.NONE;
 			switchedTo = null;
 			previous = null;
-		} else if (zoom == Zoom.IN && (player == null || progress(ZOOM_IN_NANOS) >= 1.0F)) {
+		} else if (zoom == Zoom.IN && (player == null || progress() >= 1.0F)) {
 			// Back at the player's head (or there is no world left to animate in): now switch.
 			restorePrevious(minecraft);
 		}
@@ -84,7 +99,9 @@ public final class RideCamera {
 		// A ride can end between ticks, and vanilla's distance drops from the ghast's to the player's
 		// own on the very next frame. Catch the dismount here rather than at the next tick, so the
 		// zoom-in starts from where the camera really was instead of jumping halfway in first.
-		if (wasRiding && !isRidingGhast(minecraft.player)) {
+		// With smooth zoom off there is nothing to start here, and switching the view back mid-frame
+		// is better left to the tick.
+		if (wasRiding && FhgConfig.get().smoothZoom && !isRidingGhast(minecraft.player)) {
 			wasRiding = false;
 			onDismount(minecraft);
 		}
@@ -92,7 +109,7 @@ public final class RideCamera {
 		float distance = switch (zoom) {
 			case NONE -> vanillaDistance;
 			case OUT -> {
-				float t = progress(ZOOM_OUT_NANOS);
+				float t = progress();
 
 				if (t >= 1.0F) {
 					zoom = Zoom.NONE;
@@ -102,11 +119,19 @@ public final class RideCamera {
 				// The target is re-read every frame, so it follows vanilla if the distance changes.
 				yield zoomFrom + (vanillaDistance - zoomFrom) * ease(t);
 			}
-			case IN -> zoomFrom * (1.0F - ease(Math.min(progress(ZOOM_IN_NANOS), 1.0F)));
+			case IN -> zoomFrom * (1.0F - ease(Math.min(progress(), 1.0F)));
 		};
 
 		lastDistance = distance;
 		return distance;
+	}
+
+	/**
+	 * Whether to skip drawing the local player this frame, because the zoom has the camera too close
+	 * to (or inside) their head. Called while the camera is detached, after it has been positioned.
+	 */
+	public static boolean hidesRider() {
+		return zoom != Zoom.NONE && lastDistance < HIDE_RIDER_BELOW;
 	}
 
 	private static void onMount(Minecraft minecraft) {
@@ -126,7 +151,10 @@ public final class RideCamera {
 		previous = current;
 		switchedTo = CameraType.THIRD_PERSON_BACK;
 		setCameraType(minecraft, switchedTo);
-		startZoom(Zoom.OUT, 0.0F);
+
+		if (config.smoothZoom) {
+			startZoom(Zoom.OUT, 0.0F);
+		}
 	}
 
 	private static void onDismount(Minecraft minecraft) {
@@ -139,6 +167,11 @@ public final class RideCamera {
 			switchedTo = null;
 			previous = null;
 			zoom = Zoom.NONE;
+			return;
+		}
+
+		if (!FhgConfig.get().smoothZoom) {
+			restorePrevious(minecraft);
 			return;
 		}
 
@@ -165,10 +198,14 @@ public final class RideCamera {
 		zoom = direction;
 		zoomFrom = from;
 		zoomStart = System.nanoTime();
+		long base = direction == Zoom.OUT ? ZOOM_OUT_NANOS : ZOOM_IN_NANOS;
+		zoomNanos = Math.max(1L, (long) (base / FhgConfig.get().zoomSpeed));
+		// Until the camera is next positioned, it is where the zoom starts.
+		lastDistance = from;
 	}
 
-	private static float progress(long durationNanos) {
-		return (System.nanoTime() - zoomStart) / (float) durationNanos;
+	private static float progress() {
+		return (System.nanoTime() - zoomStart) / (float) zoomNanos;
 	}
 
 	/** Ease-in-out cubic: starts gently, moves through the middle quickly, settles gently. */
